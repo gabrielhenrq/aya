@@ -2,6 +2,8 @@
 
 Plataforma de educação, oportunidades e apoio para a população negra brasileira, em todas as fases da vida. Protótipo de hackathon, sprint 03.
 
+No ar: https://aya-inovahack.web.app
+
 ## Executar
 
 ```bash
@@ -27,6 +29,7 @@ pnpm run deploy # gera e publica no Firebase Hosting
 | `src/data` | Catálogo (um arquivo por módulo), parceiros, trilhas, situações de apoio e telefones públicos |
 | `src/lib` | Regras de idade, busca, recomendação, datas, avisos e persistência |
 | `src/hooks` | Estado global (`useApp`) |
+| `scripts/fix-export.mjs` | Corrige nomes de arquivo do site estático quando o build roda no Windows |
 | `src/app/globals.css` | Tokens de cor, tipografia, raio, sombra e animação |
 
 ## O que é real e o que é exemplo
