@@ -1,0 +1,9 @@
+node_modules
+.next
+out
+.firebase
+*.log
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts

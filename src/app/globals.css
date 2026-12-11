@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #24251f;
+  --color-secondary: #a64b32;
+  --color-secondary-dark: #87391f;
+  --color-accent: #d2a34a;
+  --color-support: #71816a;
+  --color-support-dark: #4a5844;
+  --color-background: #f4efe5;
+  --color-surface: #fcfaf5;
+  --color-sunken: #eae3d4;
+  --color-line: #d9d0bf;
+  --color-muted: #5c5a4e;
+  --color-danger: #9b2c1f;
+
+  --font-display: var(--font-manrope), sans-serif;
+  --font-sans: var(--font-inter), sans-serif;
+
+  --radius-control: 0.625rem;
+  --radius-panel: 1rem;
+  --shadow-float: 0 1.25rem 3rem -1rem rgb(36 37 31 / 0.28);
+
+  --animate-enter: enter 320ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-unroll: unroll 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes enter {
+    from { opacity: 0; transform: translateY(10px); }
+  }
+  --animate-bob: bob 2.6s ease-in-out infinite;
+  --animate-pop: pop 520ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  --animate-shake: shake 360ms ease-in-out;
+  --animate-confetti: confetti 2.6s cubic-bezier(0.3, 0.1, 0.6, 1) both;
+
+  @keyframes bob { 50% { transform: translateY(-6%); } }
+  @keyframes pop { from { opacity: 0; transform: scale(0.5) rotate(-12deg); } }
+  @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  @keyframes confetti {
+    from { opacity: 1; transform: translateY(-10vh) rotate(0); }
+    80% { opacity: 1; }
+    to { opacity: 0; transform: translateY(85vh) rotate(720deg); }
+  }
+  @keyframes unroll {
+    from { clip-path: inset(0 0 100% 0); }
+    to { clip-path: inset(0); }
+  }
+}
+
+@layer base {
+  /* Modo infantil: as mesmas classes, com cores mais vivas e letra arredondada. */
+  html[data-mode="kids"] {
+    --color-primary: #3b2340;
+    --color-secondary: #c93a26;
+    --color-secondary-dark: #93230f;
+    --color-accent: #ffc338;
+    --color-support: #2e9e5b;
+    --color-support-dark: #17694a;
+    --color-background: #fff4dc;
+    --color-surface: #fffdf7;
+    --color-sunken: #ffe9b8;
+    --color-line: #efd39a;
+    --color-muted: #664c69;
+    --font-display: var(--font-fredoka), sans-serif;
+    --font-sans: var(--font-fredoka), sans-serif;
+    --radius-control: 1.125rem;
+    --radius-panel: 2rem;
+  }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  html[data-text="large"] { font-size: 118.75%; }
+  body { @apply bg-background font-sans text-primary antialiased; }
+  h1, h2, h3 { @apply font-display text-balance; }
+  button, [role="button"], summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-secondary); outline-offset: 3px; }
+  ::selection { background: var(--color-accent); color: var(--color-primary); }
+  dialog::backdrop { background: rgb(36 37 31 / 0.55); }
+}
+
+/* Movimentos contínuos dos desenhos infantis. */
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+@keyframes drift { 50% { transform: translateX(40px); } }
+@keyframes sun { to { transform: rotate(360deg); } }
+
+@utility title-page { @apply font-display text-3xl leading-tight font-extrabold tracking-tight sm:text-4xl; }
+@utility title-section { @apply font-display text-xl leading-snug font-bold tracking-tight sm:text-2xl; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { animation-iteration-count: 1 !important; animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; }
+}
